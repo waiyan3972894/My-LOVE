@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise For You</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #000;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .floater {
+            position: absolute;
+            pointer-events: none;
+            will-change: transform, opacity;
+            animation: move linear forwards;
+        }
+
+        .text-element {
+            color: #ff69b4;
+            text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .image-element {
+            border-radius: 15px; /* ထောင့်လေးတွေ နည်းနည်းဝိုင်းမယ် */
+            border: 2px solid #fff;
+            object-fit: cover;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes move {
+            from {
+                transform: translateY(110vh) translateX(var(--start-x)) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(-20vh) translateX(var(--end-x)) scale(1.1) rotate(10deg);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        // --- ဓာတ်ပုံ နာမည် သတ်မှတ်ချက် ---
+        const imagePrefix = "Image"; // ပုံနာမည်အရှေ့ကစာ (ဥပမာ - Image)
+        const totalImages = 7;      // ပုံအရေအတွက်
+        const imageExtension = "jpg"; // ဖိုင်အမျိုးအစား (.jpg)
+        const messages = ["I Love You ❤️", "ချစ်တယ်", "ပူတူး is my Queen 👑", "Miss You", "အရမ်းချစ်တယ်", "အားရီးချစ်တယ်", "အာဘွားအကြီးရီး"];
+
+        function createElement() {
+            const container = document.createElement('div');
+            container.className = 'floater';
+            
+            // 60% ပုံပေါ်မယ်၊ 40% စာပေါ်မယ်
+            const isImage = Math.random() > 0.4;
+
+            if (isImage) {
+                const img = document.createElement('img');
+                img.className = 'image-element';
+                
+                // Image1.jpg မှ Image7.jpg အထိ Random ခေါ်မယ်
+                const imgNum = Math.floor(Math.random() * totalImages) + 1;
+                img.src = `${imagePrefix}${imgNum}.${imageExtension}`; 
+                
+                // ပုံအရွယ်အစား (၈၀ ကနေ ၁၃၀ px အတွင်း)
+                const size = Math.random() * (130 - 80) + 80 + 'px';
+                img.style.width = size;
+                img.style.height = size;
+                
+                container.appendChild(img);
+            } else {
+                const textDiv = document.createElement('div');
+                textDiv.className = 'text-element';
+                textDiv.innerText = messages[Math.floor(Math.random() * messages.length)];
+                textDiv.style.fontSize = Math.random() * (28 - 18) + 18 + 'px';
+                container.appendChild(textDiv);
+            }
+
+            // ဘယ်ညာ နေရာချခြင်း
+            const startX = Math.random() * 90;
+            const endX = startX + (Math.random() - 0.5) * 30;
+
+            container.style.left = startX + 'vw';
+            container.style.setProperty('--start-x', '0vw'); 
+            container.style.setProperty('--end-x', (endX - startX) + 'vw');
+
+            // အရှိန် (၅ စက္ကန့် ကနေ ၁၀ စက္ကန့်အတွင်း)
+            const duration = Math.random() * (10 - 5) + 5;
+            container.style.animationDuration = duration + 's';
+
+            document.body.appendChild(container);
+
+            // Animation ပြီးရင် element ကို ဖျက်ထုတ်မယ်
+            setTimeout(() => {
+                container.remove();
+            }, duration * 1000);
+        }
+
+        // ၀.၅ စက္ကန့်တိုင်း တစ်ခုစီ ပေါ်လာမယ်
+        setInterval(createElement, 500);
+
+    </script>
+</body>
+</html>
